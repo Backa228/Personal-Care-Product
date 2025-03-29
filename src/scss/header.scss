@@ -1,0 +1,61 @@
+/* #region Модулі*/
+
+.btn {
+    background-color: $green;
+    font-size: toRem(14);
+    color: $white;
+    font-family: Mulish;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    line-height: 1.2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    @include adaptiveValue("padding-left", 31, 18, 0, 1400, 320);
+    @include adaptiveValue("padding-right", 30, 19, 0, 1400, 320);
+    @include adaptiveValue("padding-top", 15, 12, 0, 1400, 320);
+    @include adaptiveValue("padding-bottom", 16, 13, 0, 1400, 320);
+}
+
+/*#endregion Модулі*/
+
+.header {
+    background-color: $light-beige;
+    font-family: Mulish;
+
+    &__container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        @include adaptiveValue("height", 110, 84, 0, 1400, 320);
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        @include adaptiveValue("margin-left", 57, 15, 0, 1400, 320);
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    &__nav {
+        margin-right: toRem(84);
+    }
+
+    &__menu {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: space-between;
+        @include adaptiveValue("width", 390, 280, 0, 1400, 320);
+    }
+
+    &__btn {
+        @include adaptiveValue("margin-right", 57, 15, 0, 1400, 320);
+    }
+}
