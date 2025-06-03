@@ -24,8 +24,8 @@ import { reset } from "./config/gulp-tasks/reset.js";
 import { html } from "./config/gulp-tasks/html.js";
 import { css } from "./config/gulp-tasks/css.js";
 import { js } from "./config/gulp-tasks/js.js";
-import { jsDev } from "./config/gulp-tasks/js-dev.js";
-import { WebP, imagesOptimize, copySvg } from "./config/gulp-tasks/images.js";
+// import { jsDev } from "./config/gulp-tasks/js-dev.js";
+// import { WebP, copySvg } from "./config/gulp-tasks/images.js";
 import { ftp } from "./config/gulp-tasks/ftp.js";
 import { zip } from "./config/gulp-tasks/zip.js";
 import { sprite } from "./config/gulp-tasks/sprite.js";
@@ -46,18 +46,23 @@ const fonts = gulp.series(reset, function (done) {
 const devTasks = gulp.series(fonts, gitignore);
 // Порядок виконання завдань для режиму продакшн
 let buildTasks;
-if (process.argv.includes('--nowebp')) {
-	buildTasks = gulp.series(fonts, jsDev, js, gulp.parallel(html, css, gulp.parallel(WebP, imagesOptimize, copySvg), gitignore));
-} else {
-	buildTasks = gulp.series(fonts, jsDev, js, gulp.parallel(html, css, gulp.parallel(WebP, copySvg), gitignore));
-}
 
+// if (process.argv.includes('--nowebp')) {
+// 	buildTasks = gulp.series(fonts, jsDev, js, gulp.parallel(html, css, gulp.parallel(WebP, copySvg), gitignore));
+// } else {
+// 	buildTasks = gulp.series(fonts, jsDev, js, gulp.parallel(html, css, gulp.parallel(WebP, copySvg), gitignore));
+// }
+if (process.argv.includes('--nowebp')) {
+	buildTasks = gulp.series(fonts, js, gulp.parallel(html, css, gitignore));
+} else {
+	buildTasks = gulp.series(fonts, js, gulp.parallel(html, css, gitignore));
+}
 
 // Експорт завдань
 export { html }
 export { css }
 export { js }
-export { jsDev }
+// export { jsDev }
 export { fonts }
 export { sprite }
 export { ftp }

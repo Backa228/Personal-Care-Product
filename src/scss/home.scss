@@ -1,29 +1,70 @@
 .smile {
     background: url(../img/background-Image.png) no-repeat center / cover;
-    @include adaptiveValue("height", 586, 366, 0, 1400, 320);
-    &__content {}
+    @include adaptiveValue("height", 586, 314, 0, 1400, 320);
+    &__container{
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+    
+    &__content {
+        max-width: toRem(420);
+        display: flex;
+        flex-direction: column;
+        color: $white;
+        @include adaptiveValue("gap", 35, 20, 0, 1400, 600);
+    }
 
     &__image{
         display: none;
     }
 
-    &__lable {
-        color: $white;
-        font-family: Mulish;
-        @include adaptiveValue("font-size", 48, 32, 0, 1400, 320);
-        font-weight: 400;
-        line-height: 1.2;
-        padding-top: toRem(184);
-        padding-bottom: toRem(35);
-    }
-
     &__title {
-        color: $white;
-        font-family: Mulish;
-        font-size: toRem(16);
-        font-weight: 400;
-        line-height: 1.75;
     }
 
-    &__btn {}
+    &__text {
+        font-size: toRem(16);
+    }
+
+    &__btn {
+        width: toRem(144);
+        @include adaptiveValue("height", 66, 58, 0, 1400, 600);
+    }
+}
+
+.smile__image{
+    display: none;
+}
+
+@media(max-width: toRem(600)){
+    .smile__image {
+        display: block;
+        width: 100%;
+        height: toRem(367);
+        background: url('../img/background-Image.png') no-repeat center;
+        background-size: cover;
+        order: 1;
+    }
+
+    .smile{
+        background: $dark-beige;
+        &__container{
+            justify-content: center;
+        }
+        
+        &__content{
+            align-items: center;
+            color: $black;
+        }
+
+        &__text{
+            text-align: center;
+        }
+
+        &__btn{
+            color: $white;
+            background-color: $green;
+            width: 100%;
+        }
+    }
 }
