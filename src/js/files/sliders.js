@@ -8,7 +8,7 @@
 // При необхідності підключаємо додаткові модулі слайдера, вказуючи їх у {} через кому
 // Приклад: { Navigation, Autoplay }
 import Swiper from 'swiper';
-import { Navigation } from 'swiper/modules';
+import { Pagination } from 'swiper/modules';
 /*
 Основні модулі слайдера:
 Navigation, Pagination, Autoplay, 
@@ -23,6 +23,45 @@ import "../../scss/base/swiper.scss";
 // import "../../scss/libs/swiper.scss";
 // Повний набір стилів з node_modules
 // import 'swiper/css';
+let companiesSlider = null;
+
+function initCompaniesSlider() {
+	const swiperCompanies = document.querySelector('.companies');
+	const wrapper = document.querySelector('.companies__container');
+	const sliders = wrapper.querySelectorAll('.company');
+
+	const isModile = window.innerWidth <= 800;
+	if (isModile && !compainiesSlider) {
+		swiperCompanies.classList.add('swiper')
+		wrapper.classList.add('swiper-wrapper')
+		sliders.forEach(slide => slide.classList.add('swiper-slide'))
+
+		companiesSlider = new Swiper('.swiper', {
+
+			modules: [Pagination],
+			observer: true,
+			observeParents: true,
+			slidesPerView: 1,
+			spaceBetween: 0,
+			speed: 800,
+			loop: true,
+			pagination: {
+				el: '.swiper-pagination',
+				clickable: true,
+			},
+			on: {
+
+			}
+		});
+	    } else if (!isModile && companiesSlider) {
+		companiesSlider.destroy(true, true)
+		companiesSlider = null
+
+		swiperCompanies.classList.remouve('swiper')
+		wrapper.classList.remouve('swiper-wrapper')
+		sliders.forEach(slide => slide.classList.remouve('swiper-slide'))
+		}
+	}
 
 // Ініціалізація слайдерів
 function initSliders() {
@@ -33,7 +72,7 @@ function initSliders() {
 		new Swiper('.swiper', { // Вказуємо склас потрібного слайдера
 			// Підключаємо модулі слайдера
 			// для конкретного випадку
-			modules: [Navigation],
+			modules: [Pagination],
 			observer: true,
 			observeParents: true,
 			slidesPerView: 1,
@@ -57,12 +96,10 @@ function initSliders() {
 			*/
 
 			// Пагінація
-			/*
 			pagination: {
 				el: '.swiper-pagination',
 				clickable: true,
 			},
-			*/
 
 			// Скроллбар
 			/*
@@ -73,10 +110,10 @@ function initSliders() {
 			*/
 
 			// Кнопки "вліво/вправо"
-			navigation: {
-				prevEl: '.swiper-button-prev',
-				nextEl: '.swiper-button-next',
-			},
+			// navigation: {
+			// 	prevEl: '.swiper-button-prev',
+			// 	nextEl: '.swiper-button-next',
+			// },
 			/*
 			// Брейкпоінти
 			breakpoints: {
@@ -141,3 +178,7 @@ window.addEventListener("load", function (e) {
 	// Запуск ініціалізації скролла на базі слайдера (за класом swiper_scroll)
 	//initSlidersScroll();
 });
+
+window.addEventListener("resize", () => {
+	initCompaniesSlider()
+}

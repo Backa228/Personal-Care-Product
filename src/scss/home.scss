@@ -68,3 +68,60 @@
         }
     }
 }
+
+.companies {
+    @include adaptiveValue("padding-top", 77, 51, 0, 1400, 320);
+    @include adaptiveValue("padding-bottom", 80, 44, 0, 1400, 320);
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        @include adaptiveValue("gap", 40, 10, 0, 1400, 600);
+    }
+
+    .company {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        &__image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: toRem(42);
+            @include adaptiveValue("margin-bottom", 15, 22, 0, 1400, 600);
+        }
+
+        &__text {
+            font-size: 14px;
+            line-height: 1.4;
+            color: $black;
+            text-align: center;
+            font-weight: 400;
+            @include adaptiveValue("max-width", 157, 304, 0, 1400, 600);
+        }
+    } 
+}
+
+@media(max-width: toRem(600)){
+    .company {
+        &__image {
+            @include adaptiveValue("margin-bottom", 22, 18, 0, 600, 320);
+        }
+
+        &__text{
+            @include adaptiveValue("max-width", 304, 219, 0, 600, 320);
+        }
+    }
+}
+
+// .image1 {}
+
+// .image2 {}
+
+// .image3 {}
+
+// .image4 {}
+
+// .image5 {}
