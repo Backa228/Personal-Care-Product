@@ -26,18 +26,20 @@ import "../../scss/base/swiper.scss";
 let companiesSlider = null;
 
 function initCompaniesSlider() {
-	const swiperCompanies = document.querySelector('.companies');
+	const swiperCompanies = document.getElementById('companies-slider');
 	const wrapper = document.querySelector('.companies__container');
 	const sliders = wrapper.querySelectorAll('.company');
 
 	const isModile = window.innerWidth <= 800;
-	if (isModile && !compainiesSlider) {
+
+	if (!swiperCompanies || !wrapper || !sliders) return
+
+	if (isModile && !companiesSlider) {
 		swiperCompanies.classList.add('swiper')
 		wrapper.classList.add('swiper-wrapper')
 		sliders.forEach(slide => slide.classList.add('swiper-slide'))
 
-		companiesSlider = new Swiper('.swiper', {
-
+		companiesSlider = new Swiper('#companies-slider', {
 			modules: [Pagination],
 			observer: true,
 			observeParents: true,
@@ -57,9 +59,9 @@ function initCompaniesSlider() {
 		companiesSlider.destroy(true, true)
 		companiesSlider = null
 
-		swiperCompanies.classList.remouve('swiper')
-		wrapper.classList.remouve('swiper-wrapper')
-		sliders.forEach(slide => slide.classList.remouve('swiper-slide'))
+		swiperCompanies.classList.remove('swiper')
+		wrapper.classList.remove('swiper-wrapper')
+		sliders.forEach(slide => slide.classList.remove('swiper-slide'))
 		}
 	}
 
@@ -181,4 +183,4 @@ window.addEventListener("load", function (e) {
 
 window.addEventListener("resize", () => {
 	initCompaniesSlider()
-}
+})

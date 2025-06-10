@@ -69,3 +69,8 @@ $white: #FFFFFF;
 	border: 2px solid $green;
 	transition: 0.2s ease all;
 }
+@media(min-width: 801px){
+	.swiper-pagination{
+		display: none;
+	}
+}
