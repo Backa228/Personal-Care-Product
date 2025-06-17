@@ -20,6 +20,9 @@ $white: #FFFFFF;
 	display: flex;
 	position: relative;
 }
+.swiper-wrapper:not(:last-child) {
+	margin-bottom: 36px;
+}
 .swiper-vertical {
 	.swiper-wrapper {
 		flex-direction: column;
