@@ -28,20 +28,20 @@
     }
 
     &__menu {
-        display: flex;
-        @include adaptiveValue("gap", 80, 15, 0, 1400, 635);
-    }
-
-    & li {
+        @include adaptiveValue("height", 50, 44, 0, 600, 320);
         display: flex;
         align-items: center;
-        height: 100%;
-        border-bottom: 2px solid transparent;
-        transition: border-color 0.3s ease;
-    }
-
-    & li:hover {
-        border-bottom: 2px solid $green;
+        @include adaptiveValue("gap", 80, 10, 0, 1400, 600);
+        & li {
+            display: flex;
+            align-items: center; 
+            height: 100%; 
+            border-bottom: 2px solid transparent; 
+            transition: border-color 0.3s ease;
+        }
+        & li:hover {
+            border-bottom: 2px solid $green;
+        }
     }
 
     @media(max-width: toRem(635)) {

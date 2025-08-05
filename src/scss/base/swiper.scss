@@ -36,7 +36,9 @@ $white: #FFFFFF;
 .swiper-initialized {
 	.swiper-slide {
 		flex-shrink: 0;
-		max-width: 100%;
+		width: 100%;
+		display: flex;
+		justify-content: center;
 		// transition-property: transform;
 	}
 }
@@ -50,6 +52,9 @@ $white: #FFFFFF;
 	display: none !important;
 }
 .swiper-pagination{
+	display: none;
+}
+.swiper-pagination-visible{
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -71,9 +76,4 @@ $white: #FFFFFF;
 	background-color: transparent;
 	border: 2px solid $green;
 	transition: 0.2s ease all;
-}
-@media(min-width: 801px){
-	.swiper-pagination{
-		display: none;
-	}
 }
